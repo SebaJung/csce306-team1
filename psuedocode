@@ -1,0 +1,204 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <iomanip>
+#include <limits>
+
+STRUCT BankAccount
+    accountNumber
+    owner
+    balance
+    transactions
+END STRUCT
+
+
+FUNCTION createAccount(accounts, number)
+
+    Create a new BankAccount
+
+    Set account number
+
+    Ask user for owner's name
+    Store owner's name
+
+    Ask user for starting balance
+
+    IF starting balance is invalid OR negative
+        Display error message
+        Delete new account
+        RETURN null
+    END IF
+
+    Add "Account created" to transaction history
+
+    Add new account to accounts vector
+
+    Display account created message
+    Display account number
+
+    RETURN new account
+
+END FUNCTION
+
+
+FUNCTION findAccount(accounts, number)
+
+    FOR each account in accounts
+        IF account number matches number
+            RETURN account
+        END IF
+    END FOR
+
+    RETURN null
+
+END FUNCTION
+
+
+FUNCTION deposit(account, amount)
+
+    IF amount is less than or equal to 0
+        Display invalid deposit message
+        RETURN
+    END IF
+
+    Add amount to account balance
+
+    Add deposit to transaction history
+
+    Display deposit successful
+
+END FUNCTION
+
+
+FUNCTION withdraw(account, amount)
+
+    IF amount is less than or equal to 0
+        Display invalid withdrawal message
+        RETURN
+    END IF
+
+    IF amount is greater than account balance
+        Display insufficient funds
+        RETURN
+    END IF
+
+    Subtract amount from account balance
+
+    Add withdrawal to transaction history
+
+    Display withdrawal successful
+
+END FUNCTION
+
+
+FUNCTION showAccount(account)
+
+    Display account number
+    Display owner's name
+    Display account balance
+
+END FUNCTION
+
+
+FUNCTION showTransactions(account)
+
+    Display transaction history
+
+    FOR each transaction
+        Display transaction number and description
+    END FOR
+
+END FUNCTION
+
+
+FUNCTION showAllAccounts(accounts)
+
+    IF accounts is empty
+        Display no accounts created
+        RETURN
+    END IF
+
+    FOR each account
+        Display account information
+    END FOR
+
+END FUNCTION
+
+
+MAIN
+
+    Create empty accounts vector
+
+    Set next account number to 1001
+
+    REPEAT
+
+        Display bank menu
+
+        Ask user to choose an option
+
+        IF input is invalid
+            Display error
+            Clear input
+            CONTINUE
+        END IF
+
+        IF choice is 1
+            Create new account
+
+            IF account creation is successful
+                Increase next account number
+            END IF
+
+        ELSE IF choice is between 2 and 5
+
+            Ask for account number
+
+            IF account number is invalid
+                Display error
+                CONTINUE
+            END IF
+
+            Search for account
+
+            IF account does not exist
+                Display account not found
+                CONTINUE
+            END IF
+
+            IF choice is 2
+                Ask for deposit amount
+                Deposit money
+
+            ELSE IF choice is 3
+                Ask for withdrawal amount
+                Withdraw money
+
+            ELSE IF choice is 4
+                Display account information
+
+            ELSE IF choice is 5
+                Display transaction history
+            END IF
+
+        ELSE IF choice is 6
+            Display all accounts
+
+        ELSE IF choice is 7
+            Display goodbye message
+
+        ELSE
+            Display invalid choice
+        END IF
+
+    UNTIL choice equals 7
+
+    FOR each account in accounts
+        Delete account from memory
+    END FOR
+
+    Clear accounts vector
+
+    END PROGRAM
+
+END MAIN
