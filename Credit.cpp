@@ -3,6 +3,7 @@
 // ATM Final Project
 
 #include "Credit.h"
+#include "Interest.h"
 #include <string>
 #include <iostream>
 
@@ -10,12 +11,13 @@
 Credit::Credit(const std::string &owner, 
     int pin, 
     int accountNumber,
-    double creditBalance_)
+    double creditLimit,
+    double creditBalance)
 
     : BankAccount(owner, pin, accountNumber), 
-      creditLimit_(creditLimit), 
+      creditLimit_(1000), 
       creditBalance_(creditBalance),
-      interestRate_(creditRate) {}
+      interestRate_() {}
 
 double Credit::getCreditLimit() const {return creditLimit_;}
 
@@ -41,10 +43,11 @@ void Credit::charge(double amount) {
 
 void Credit::makePayment(double amount) 
 {
+    int pinEntry;
     std::cout << "Enter Pin: " << std::endl;
     std::cin >> pinEntry;
 
-    if(pin != pinEntry) 
+    if(!getPin(pinEntry) || getPin(pinEntry) > 999 || getPin(pinEntry) < 0)
     {
         std::cout << "Incorrect Pin!" << std::endl;
     }
@@ -55,3 +58,7 @@ void Credit::makePayment(double amount)
         std::cout << "Remaining Credit: " << creditLimit_ - creditBalance_ << std::endl;
     }
 }
+
+double Credit::calculateInterest() const {return interestRate_.calculateCreditInterest(creditBalance_);}
+
+void Credit::applyInterest() {creditBalance_ += calculateInterest();}

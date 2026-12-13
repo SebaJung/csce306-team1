@@ -11,7 +11,7 @@
 #include <iostream>
 
 //Credit subclass inherits from BankAccount
-class Credit : public BankAccount;
+class Credit : public BankAccount
 {
     private:
         double creditLimit_;
@@ -22,14 +22,18 @@ class Credit : public BankAccount;
         Credit(const std::string &owner, 
             int pin, 
             int accountNumber,
+            double creditLimit,
             double creditBalance_);
 
 
-    double getCreditLimit() const override;
+    double getCreditLimit() const;
+    double getCreditBalance() const;
     std::string getAccountType() const override;
 
     void charge(double amount);
-    void makePayment(double amount)
+    void makePayment(double amount);
+    double calculateInterest() const;
+    void applyInterest();
 };
 
 
