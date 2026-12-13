@@ -33,10 +33,10 @@ std::string Checking::getAccountType() const
 // Basic Operations
 
 // Deposits money into the checking account
-void Checking::deposit(double amount)
+bool Checking::deposit(double amount)
 {
     if (amount <= 0) {
-        return;
+        return false;
     }
 
     balance_ += amount;
@@ -45,6 +45,8 @@ void Checking::deposit(double amount)
     if (balance_ >= 0) {
         overdraft_.resetFee();
     }
+
+    return true;
 }
 
 // Withdraws money from the checking account

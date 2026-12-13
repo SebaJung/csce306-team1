@@ -10,9 +10,9 @@
 class Overdraft
 {
 private:
-    const double overdraftLimit = 200; // Limit below zero user can spend
-    const double overdraftFee = 25; // Fee charged for when using overdraft
-    bool feeApplied; // Tracks whether the overdraft fee has been charged
+    const double overdraftLimit_ = 200; // Limit below zero user can spend
+    const double overdraftFee_ = 25; // Fee charged for when using overdraft
+    bool feeApplied_; // Tracks whether the overdraft fee has been charged
 
 
 public:

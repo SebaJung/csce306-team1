@@ -1,6 +1,6 @@
 
 // CSCE 306
-// Brandon Paasch 
+// Brandon Paasch
 // Checking.h
 
 #ifndef CHECKING_H
@@ -30,7 +30,7 @@ public:
 
     // --------------------------------
     // Basic Operations
-    void deposit(double amount);
+    bool deposit(double amount);
     bool withdraw(double amount);
 };
 
