@@ -13,8 +13,8 @@
 class Interest
 {
 private:
-    const double savingsRate = 0.04; // 4% APY rate for savings account
-    const double creditRate = 0.22;  // 22% APR rate for credit account
+    const double savingsRate_ = 0.04; // 4% APY rate for savings account
+    const double creditRate_ = 0.22;  // 22% APR rate for credit account
 
 
 public:

@@ -28,6 +28,7 @@ class Credit : public BankAccount
 
     double getCreditLimit() const;
     double getCreditBalance() const;
+    double getBalance() const override;
     std::string getAccountType() const override;
 
     void charge(double amount);

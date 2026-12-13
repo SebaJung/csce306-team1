@@ -6,6 +6,7 @@
 #include "Interest.h"
 #include <string>
 #include <iostream>
+#include <cmath>
 
 // Constructor
 Credit::Credit(const std::string &owner, 
@@ -15,7 +16,7 @@ Credit::Credit(const std::string &owner,
     double creditBalance)
 
     : BankAccount(owner, pin, accountNumber), 
-      creditLimit_(1000), 
+      creditLimit_(creditLimit), 
       creditBalance_(creditBalance),
       interestRate_() {}
 
@@ -23,9 +24,16 @@ double Credit::getCreditLimit() const {return creditLimit_;}
 
 double Credit::getCreditBalance() const {return creditBalance_;}
 
+double Credit::getBalance() const {return getCreditBalance();}
+
 std::string Credit::getAccountType() const {return "Credit";}
 
 void Credit::charge(double amount) {
+
+    if (!std::isfinite(amount) || amount <= 0) {
+        std::cout << "Invalid charge amount!" << std::endl;
+        return;
+    }
     if(creditBalance_ + amount > creditLimit_) 
     {
         std::cout << "Charge Declined!" << std::endl;
@@ -43,13 +51,10 @@ void Credit::charge(double amount) {
 
 void Credit::makePayment(double amount) 
 {
-    int pinEntry;
-    std::cout << "Enter Pin: " << std::endl;
-    std::cin >> pinEntry;
-
-    if(!getPin(pinEntry) || getPin(pinEntry) > 999 || getPin(pinEntry) < 0)
+    //Rejects invalid payments
+    if(!std::isfinite(amount) || amount <= 0 || amount > creditBalance_)
     {
-        std::cout << "Incorrect Pin!" << std::endl;
+        std::cout << "Invalid payment amount!" << std::endl;
     }
     else{
         creditBalance_ -= amount;
